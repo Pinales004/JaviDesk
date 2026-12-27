@@ -84,3 +84,9 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - 2026-12-27: servidor por ahora localhost; migración pendiente a petición de Jose, seguir avanzando en API.
 - 2026-12-27: configuraciones EF por módulo (User, Device, RemoteSession) con ApplyConfigurationsFromAssembly; ejemplo eliminado.
 - 2026-12-27: módulo Sessions (crear con código/dispositivo propio, aprobar/rechazar/cerrar) + hub SignalR /hubs/remote-session con JWT por query string.
+
+- Front terminado (base): arquitectura core/shared/features/layouts, home diseño dev,
+  panel de dispositivos con device-card, página de sesión con SignalR y toolbar,
+  rutas lazy con public/app layout, app.config con interceptor JWT, angular.json/tsconfig.
+  Repo JaviDesk-Web y carpeta Personal\JaviDesk-Web sincronizados.
+- Jose trabaja a la par con Codex: revisar su PC antes de tocar archivos y adaptarse a cambios.
