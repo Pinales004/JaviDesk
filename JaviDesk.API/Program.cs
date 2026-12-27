@@ -1,6 +1,8 @@
 using System.Text;
 using JaviDesk.API.Filters;
+using JaviDesk.Application.Auth;
 using JaviDesk.Application.Mapping;
+using JaviDesk.Application.Services;
 using JaviDesk.Application.Settings;
 using JaviDesk.Infrastructure.Extensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -66,7 +68,10 @@ builder.Services.AddCors(options =>
 });
 
 
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddHttpContextAccessor();
 
 
 var app = builder.Build();

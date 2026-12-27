@@ -1,4 +1,5 @@
-using JaviDesk.Application.Services;
+using JaviDesk.Application.Auth;
+using JaviDesk.Application.Common;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JaviDesk.API.Controllers
@@ -7,36 +8,28 @@ namespace JaviDesk.API.Controllers
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
-        private readonly JwtService _jwtService;
+        private readonly AuthService _auth;
+        public AuthController(AuthService auth) => _auth = auth;
 
-        public AuthController(JwtService jwtService)
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterRequest request, CancellationToken ct)
         {
-            _jwtService = jwtService;
+            var result = await _auth.RegisterAsync(request, ct);
+            return result.Success
+                ? Ok(ApiResponse<AuthResponse>.Ok(result.Data!))
+                : Conflict(ApiResponse<AuthResponse>.Fail(result.Message!));
         }
 
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequest request)
+        public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken ct)
         {
-            // ⚠️ Esto es solo un ejemplo fijo. Más adelante puedes validar desde base de datos
-            if (request.Username == "admin" && request.Password == "admin123")
-            {
-                //Aca se puede luego cambiar el rol de manera dinamica, digase un valor de la base de datos
-                var token = _jwtService.GenerateToken("1", request.Username, "admin");
-
-                return Ok(new
-                {
-                    access_token = token,
-                    expires_in = 3600
-                });
-            }
-
-            return Unauthorized(new { message = "Credenciales incorrectas" });
+            var result = await _auth.LoginAsync(request, ct);
+            return result.Success
+                ? Ok(ApiResponse<AuthResponse>.Ok(result.Data!))
+                : Unauthorized(ApiResponse<AuthResponse>.Fail(result.Message!));
         }
-    }
 
-    public class LoginRequest
-    {
-        public string Username { get; set; } = string.Empty;
-        public string Password { get; set; } = string.Empty;
+        [HttpPost("guest")]
+        public IActionResult Guest() => Ok(ApiResponse<AuthResponse>.Ok(_auth.GuestToken()));
     }
 }

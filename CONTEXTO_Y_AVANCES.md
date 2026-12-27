@@ -46,7 +46,7 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - [x] Repositorio público creado en GitHub (vacío al crearse).
 - [x] Subir el código inicial al repositorio.
 - [~] Modelo de datos iniciado: entidades User, Device, RemoteSession y enums de permisos/estado; DbSets agregados.
-- [ ] Autenticación opcional + límite de 1 PC para invitados.
+- [~] Autenticación: registro/login reales (PBKDF2) y token de invitado con MaxDevices=1; falta aplicar el límite al registrar dispositivos.
 - [ ] Frontend Angular: panel de dispositivos y visor remoto.
 - [ ] Agente WPF: emparejamiento, captura y control.
 
@@ -69,3 +69,4 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 ## Registro de avances
 - 2026-12-27: idea refinada, requisitos cerrados, base .NET 10 preparada y repo público creado.
 - 2026-12-27: código inicial subido a GitHub; entidades de dominio creadas.
+- 2026-12-27: auth real por capas (AuthService, IUserRepository, Pbkdf2PasswordHasher, endpoints register/login/guest).
