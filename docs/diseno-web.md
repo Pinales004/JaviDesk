@@ -17,3 +17,9 @@ Tema claro, azul principal. Dos versiones completas:
 - Tarjetas de dispositivos con estado, SO, permiso y conectar.
 - Sesión activa con pestañas Pantalla/Terminal/Archivos/Clipboard y Terminar.
 - Historial reciente con dispositivo, inicio, duración y estado.
+
+## Propuesta para desarrolladores (v3)
+- Tema oscuro tipo editor/terminal: fondo azul noche, acento cyan, verde de éxito.
+- Logo monoespaciado `<JaviDesk/>`, comandos como elemento visual (`$ javidesk connect`).
+- Hero con terminal en vivo: estado de dispositivos, código y aprobar/rechazar.
+- Features en lenguaje dev: ~/terminal, localhost:4200, git push, WebRTC.
