@@ -1,5 +1,6 @@
 
 using JaviDesk.Domain.Base;
+using JaviDesk.Domain.Entities;
 using Microsoft.AspNetCore.Http;
 
 
@@ -18,7 +19,9 @@ namespace JaviDesk.Infrastructure.Persistence
             _httpContextAccessor = httpContextAccessor;
         }
 
-        //Espacio para definir Tablas de la BD
+        public DbSet<User> Users => Set<User>();
+        public DbSet<Device> Devices => Set<Device>();
+        public DbSet<RemoteSession> RemoteSessions => Set<RemoteSession>();
 
 
 

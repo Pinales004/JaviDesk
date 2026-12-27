@@ -44,8 +44,8 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
       (EF Core/JwtBearer línea 10, Swashbuckle 10.3.1, clave JWT de ejemplo reemplazada
       por marcador para User Secrets, proyecto Domain duplicado eliminado).
 - [x] Repositorio público creado en GitHub (vacío al crearse).
-- [ ] Subir el código inicial al repositorio.
-- [ ] Modelo de datos: usuarios, dispositivos, sesiones, permisos.
+- [x] Subir el código inicial al repositorio.
+- [~] Modelo de datos iniciado: entidades User, Device, RemoteSession y enums de permisos/estado; DbSets agregados.
 - [ ] Autenticación opcional + límite de 1 PC para invitados.
 - [ ] Frontend Angular: panel de dispositivos y visor remoto.
 - [ ] Agente WPF: emparejamiento, captura y control.
@@ -58,3 +58,4 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 
 ## Registro de avances
 - 2026-12-27: idea refinada, requisitos cerrados, base .NET 10 preparada y repo público creado.
+- 2026-12-27: código inicial subido a GitHub; entidades de dominio creadas.
