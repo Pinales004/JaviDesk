@@ -1,4 +1,4 @@
-using JaviDesk.Domain.Enums;
+using JaviDesk.Domain.Devices;
 
 namespace JaviDesk.Application.Devices
 {

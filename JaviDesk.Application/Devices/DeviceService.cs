@@ -2,7 +2,9 @@ using System.Security.Cryptography;
 using System.Text;
 using JaviDesk.Application.Auth;
 using JaviDesk.Application.Common;
-using JaviDesk.Domain.Entities;
+using JaviDesk.Domain.Devices;
+using JaviDesk.Domain.Sessions;
+using JaviDesk.Domain.Users;
 
 namespace JaviDesk.Application.Devices
 {

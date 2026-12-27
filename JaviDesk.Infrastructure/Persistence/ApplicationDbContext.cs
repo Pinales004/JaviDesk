@@ -1,6 +1,8 @@
 
 using JaviDesk.Domain.Base;
-using JaviDesk.Domain.Entities;
+using JaviDesk.Domain.Devices;
+using JaviDesk.Domain.Sessions;
+using JaviDesk.Domain.Users;
 using Microsoft.AspNetCore.Http;
 
 

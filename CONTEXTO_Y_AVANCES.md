@@ -61,6 +61,13 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - Conservar contratos públicos, validar en servidor, no exponer secretos ni campos internos.
 - Verificar con pruebas según riesgo y revisar el diff antes de entregar.
 
+## Organización y SOLID
+- Módulos divididos en carpetas por funcionalidad en cada capa: Auth/Users, Devices, Sessions.
+- Domain: Users, Devices, Sessions (entidad + enums juntos). Application: Auth, Devices, Sessions.
+- Infrastructure: Repositories/Auth, Repositories/Devices, Security, Persistence.
+- SOLID: interfaces pequeñas junto al consumidor (ISP/DIP), servicios con una responsabilidad (SRP),
+  dependencias hacia abstracciones; consultar la web ante dudas de buenas prácticas.
+
 ## Notas importantes
 - No subir secretos reales: JwtSettings:SecretKey va en User Secrets o variables de entorno.
 - El código aún no se ha compilado tras el paso a .NET 10; verificar con `dotnet build` en la PC de Jose.

@@ -3,6 +3,8 @@ using JaviDesk.Application.Devices;
 using JaviDesk.Application.Interfaces;
 using JaviDesk.Infrastructure.Persistence;
 using JaviDesk.Infrastructure.Repositories;
+using JaviDesk.Infrastructure.Repositories.Auth;
+using JaviDesk.Infrastructure.Repositories.Devices;
 using JaviDesk.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

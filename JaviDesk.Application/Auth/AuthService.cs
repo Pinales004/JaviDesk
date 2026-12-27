@@ -1,6 +1,8 @@
 using JaviDesk.Application.Common;
 using JaviDesk.Application.Services;
-using JaviDesk.Domain.Entities;
+using JaviDesk.Domain.Devices;
+using JaviDesk.Domain.Sessions;
+using JaviDesk.Domain.Users;
 
 namespace JaviDesk.Application.Auth
 {
