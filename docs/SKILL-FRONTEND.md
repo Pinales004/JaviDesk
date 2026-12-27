@@ -25,3 +25,12 @@ skill angular-architecture (Gentleman-Programming), angular-architect (Jeffallan
   nunca contraseñas guardadas.
 - Nombres cortos sin sufijos `.component/.service` si se usa la guía nueva de Angular;
   mantener consistencia en todo el proyecto.
+
+## Skills de diseño elegidas en open-design.ai (2026-12-27)
+Catálogo de 457 skills revisado. Para JaviDesk (dashboard SaaS + landing):
+1. Diseño de interfaz para dashboards/paneles SaaS (MIT) — principal para la vista logueado.
+2. Ingeniería de diseño: hover, sombras, bordes, iconos, tipografía, microinteracciones (MIT).
+3. Accesibilidad WCAG 2.2 (MIT).
+4. Material Design 3: tokens y componentes adaptativos (MIT) — encaja con Angular Material.
+5. ux-writing: microcopia de botones, errores y formularios (MIT).
+Descartadas: shadcn-ui y Stitch (React), skills de videojuegos/video.
