@@ -68,6 +68,8 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - SOLID: interfaces pequeñas junto al consumidor (ISP/DIP), servicios con una responsabilidad (SRP),
   dependencias hacia abstracciones; consultar la web ante dudas de buenas prácticas.
 
+- Regla de Jose: siempre crear en su PC la carpeta con el proyecto subido a GitHub (sincronizar cada avance en C:\Users\MEPYD\Desktop\Personal\JaviDesk).
+
 ## Notas importantes
 - No subir secretos reales: JwtSettings:SecretKey va en User Secrets o variables de entorno.
 - El código aún no se ha compilado tras el paso a .NET 10; verificar con `dotnet build` en la PC de Jose.
