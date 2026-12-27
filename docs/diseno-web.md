@@ -1,10 +1,19 @@
-# Diseño web de JaviDesk (mockup)
+# Diseño web de JaviDesk (mockup v2)
 
-Pantalla principal propuesta:
-- Barra superior: logo JaviDesk, Iniciar sesión, Crear cuenta.
-- Hero: "Tu PC, desde cualquier navegador", campo de código de emparejamiento,
-  botón Conectar como invitado (1 PC sin cuenta) y Mis dispositivos.
-- Tarjeta "Esta PC": código grande de 9 dígitos, aprobar/rechazar conexión.
-- Diferenciadores dev: terminal remota, port forwarding, archivos, clipboard.
-- Panel de dispositivos: tarjetas con estado en línea/fuera de línea, SO, permiso y botón Conectar.
-- Tema oscuro azul petróleo con acento teal.
+Tema claro, azul principal. Dos versiones completas:
+
+## Sin loguear
+- Barra superior: logo, Iniciar sesión, Crear cuenta gratis.
+- Hero: propuesta de valor, código de PC destino, Conectar como invitado (1 PC),
+  Crear cuenta; aviso de aprobación en la PC destino.
+- Diferenciadores: terminal, localhost/port forwarding, archivos/clipboard.
+- Tarjeta de login y tarjeta "Esta PC" con código de 9 dígitos y aprobar/rechazar.
+
+## Logueado
+- Barra superior con usuario y salir.
+- Menú lateral: Dispositivos, Sesión remota, Historial, Permisos, Configuración;
+  código de esta PC.
+- Conectar por código y Agregar PC.
+- Tarjetas de dispositivos con estado, SO, permiso y conectar.
+- Sesión activa con pestañas Pantalla/Terminal/Archivos/Clipboard y Terminar.
+- Historial reciente con dispositivo, inicio, duración y estado.
