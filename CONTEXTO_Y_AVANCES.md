@@ -68,6 +68,7 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - SOLID: interfaces pequeñas junto al consumidor (ISP/DIP), servicios con una responsabilidad (SRP),
   dependencias hacia abstracciones; consultar la web ante dudas de buenas prácticas.
 
+- El proyecto web y la API van aparte: API en repo JaviDesk, web en repo JaviDesk-Web; en la PC, carpetas Personal\JaviDesk y Personal\JaviDesk-Web.
 - Regla de Jose: siempre crear en su PC la carpeta con el proyecto subido a GitHub (sincronizar cada avance en C:\Users\MEPYD\Desktop\Personal\JaviDesk).
 
 ## Notas importantes
