@@ -16,9 +16,15 @@ namespace JaviDesk.Application.Services
             _jwtSettings = jwtOptions.Value;
         }
 
-        public string GenerateToken(string userId, string userName, string role)
+        public int ExpiryMinutes => _jwtSettings.ExpiryMinutes;
+
+        public string PasswordVersion(string hash) =>
+            Convert.ToBase64String(System.Security.Cryptography.HMACSHA256.HashData(
+                Encoding.UTF8.GetBytes(_jwtSettings.SecretKey), Encoding.UTF8.GetBytes("password-version:" + hash)));
+
+        public string GenerateToken(string userId, string userName, string role, Guid? sessionId = null)
         {
-            var claims = new[]
+            var claims = new List<Claim>
             {
                 new Claim(JwtRegisteredClaimNames.Sub, userId),
                 new Claim(JwtRegisteredClaimNames.UniqueName, userName),
@@ -26,6 +32,9 @@ namespace JaviDesk.Application.Services
                 new Claim("name", userName),
                 new Claim(ClaimTypes.Role, role)
             };
+
+            if (sessionId.HasValue)
+                claims.Add(new Claim("session_id", sessionId.Value.ToString()));
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.SecretKey));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/node_modules
+**/.git
+**/.vs
+**/*.pfx
+**/*.key
+**/*.env
+**/.env*
+deploy/.publico
+**/secrets.json

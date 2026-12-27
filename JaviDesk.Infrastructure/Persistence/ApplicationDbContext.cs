@@ -22,6 +22,7 @@ namespace JaviDesk.Infrastructure.Persistence
         }
 
         public DbSet<User> Users => Set<User>();
+        public DbSet<RefreshSession> RefreshSessions => Set<RefreshSession>();
         public DbSet<Device> Devices => Set<Device>();
         public DbSet<RemoteSession> RemoteSessions => Set<RemoteSession>();
 
@@ -68,15 +69,13 @@ namespace JaviDesk.Infrastructure.Persistence
                     method.Invoke(null, new object[] { modelBuilder });
                 }
             }
-            modelBuilder.Entity<AuditableEntity>()
-                        .Property(e => e.Borrado)
-                        .HasDefaultValue(false);
 
         }
 
         private static void SetSoftDeleteFilter<T>(ModelBuilder builder) where T : AuditableEntity
         {
             builder.Entity<T>().HasQueryFilter(e => !e.Borrado);
+            builder.Entity<T>().Property(e => e.Borrado).HasDefaultValue(false);
         }
 
 

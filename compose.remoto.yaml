@@ -1,0 +1,16 @@
+services:
+  acceso-remoto:
+    image: tailscale/tailscale:stable
+    network_mode: service:web
+    environment:
+      TS_HOSTNAME: javidesk-pruebas
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_AUTH_ONCE: "true"
+      TS_USERSPACE: "true"
+    volumes:
+      - acceso_remoto:/var/lib/tailscale
+    depends_on:
+      - web
+
+volumes:
+  acceso_remoto:

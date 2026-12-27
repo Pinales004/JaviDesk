@@ -1,0 +1,4 @@
+services:
+  web:
+    volumes:
+      - ./deploy/.publico:/etc/caddy/publico:ro

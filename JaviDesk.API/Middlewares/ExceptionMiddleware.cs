@@ -28,8 +28,7 @@ public class ExceptionMiddleware
             var response = new
             {
                 Status = context.Response.StatusCode,
-                Message = "Ocurrió un error inesperado. Contacte con soporte.",
-                Error = ex.Message
+                Message = "Ocurrió un error inesperado. Contacte con soporte."
             };
 
             var json = JsonSerializer.Serialize(response);

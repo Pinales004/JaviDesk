@@ -25,6 +25,7 @@ namespace JaviDesk.Infrastructure.Extensions
             services.AddScoped<IDeviceRepository, DeviceRepository>();
             services.AddScoped<ISessionRepository, SessionRepository>();
             services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
+            services.AddSingleton<IRefreshTokenProtector, RefreshTokenProtector>();
             return services;
         }
     }

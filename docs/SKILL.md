@@ -23,7 +23,7 @@ En una arquitectura con puertos y adaptadores, define los contratos de salida ju
 
 ## Seleccionar componentes reutilizables
 
-Al diseñar o explicar módulos, crear repositorios o cambiar clases compartidas, consulta [Módulos y reutilización](modulos.md).
+Al diseñar o explicar módulos, crear repositorios o cambiar clases compartidas, consulta [Módulos y reutilización](references/modulos.md).
 
 1. Busca implementaciones equivalentes en el módulo, en su capa y en Common. Comprueba sus consumidores, contratos y pruebas antes de ampliar una abstracción.
 2. Cuando se necesite un repositorio, reutiliza el contrato adecuado o define las operaciones mínimas junto al consumidor según la arquitectura. Ubica su implementación en Infrastructure/Repositories o el equivalente existente. Mantén el ORM y las consultas técnicas dentro de infraestructura.
