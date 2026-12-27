@@ -1,15 +1,51 @@
-# JaviDesk
+# JaviDesk — API
 
-Acceso remoto personalizado para desarrolladores.
+Acceso remoto personalizado para desarrolladores, estilo AnyDesk pero pensado para el flujo de trabajo dev. Proyecto de portafolio público de Jose Javier Pinales Alvarado.
 
-Backend basado en la arquitectura de Api-Base, actualizado a .NET 10 con Clean Architecture:
-`JaviDesk.API`, `JaviDesk.Application`, `JaviDesk.Domain` y `JaviDesk.Infrastructure`.
+Frontend: [JaviDesk-Web](https://github.com/Pinales004/JaviDesk-Web)
 
-- Base de datos: SQL Server (EF Core 10)
-- Autenticación opcional: invitado = 1 PC; cuenta = varias PCs guardadas
-- Frontend planificado: Angular (solo web en el MVP)
-- Agente planificado: WPF
+## Stack
 
-Ver `docs/requisitos.md`.
+- .NET 10, ASP.NET Core, Clean Architecture
+- SQL Server + EF Core 10
+- JWT Bearer + refresh tokens rotativos
+- SignalR para señalización de sesiones; WebRTC para video de baja latencia
 
-> Antes de ejecutar, define `JwtSettings:SecretKey` en User Secrets o variables de entorno. No subas secretos reales al repositorio.
+## Arquitectura
+
+```text
+JaviDesk.API            Controllers por módulo, hub SignalR, seguridad HTTP
+JaviDesk.Application    Dtos/ Interfaces/ Services/ divididos por módulos
+                        (Auth, Devices, Sessions)
+JaviDesk.Domain         Users, Devices, Sessions
+JaviDesk.Infrastructure Repositories por módulo, Security, Persistence (EF Core)
+JaviDesk.Tests          Pruebas de integración
+```
+
+Reglas: módulos siempre en carpetas, buenas prácticas y SOLID. Detalle en `docs/SKILL.md`, `docs/modulos.md` y `CONTEXTO_Y_AVANCES.md`.
+
+## Funcionalidades
+
+- Autenticación opcional: invitado se conecta a 1 PC con código de emparejamiento; con cuenta guarda varias PCs, permisos e historial.
+- Registro/login con PBKDF2, recuperación y cambio de contraseña, refresh rotativo y logout.
+- Dispositivos con código de emparejamiento (hash SHA-256 en base de datos).
+- Sesiones remotas: crear, aprobar, rechazar y cerrar; hub SignalR `/hubs/remote-session`.
+
+## Ejecutar localmente
+
+Requiere .NET 10 SDK y SQL Server local.
+
+```powershell
+dotnet build
+dotnet ef database update --project JaviDesk.Infrastructure --startup-project JaviDesk.API
+dotnet run --project JaviDesk.API
+dotnet test JaviDesk.sln
+```
+
+La API escucha en `https://localhost:7001`. La clave JWT va en User Secrets o variables de entorno, nunca en el repositorio.
+
+## Pendientes
+
+- Agente WPF (emparejamiento, captura y control)
+- Autorización por sesión en el hub y límite de 1 PC por invitado en el servidor
+- SMTP real para recuperación de contraseña
