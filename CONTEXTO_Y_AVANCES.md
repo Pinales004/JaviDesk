@@ -50,6 +50,16 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - [ ] Frontend Angular: panel de dispositivos y visor remoto.
 - [ ] Agente WPF: emparejamiento, captura y control.
 
+## Reglas de arquitectura a respetar
+- Skill del proyecto en `docs/SKILL.md` (arquitectura-api), con `docs/modulos.md` y `docs/PROMPT-ARQUITECTURA.md`.
+- HTTP: rutas, validación de formato, identidad y traducción a respuestas; contratos DTO explícitos.
+- Application: casos de uso, permisos sobre recursos y límite de transacción.
+- Domain: reglas de negocio sin HTTP ni base de datos.
+- Infrastructure: persistencia e integraciones; reutilizar repositorios existentes antes de crear otros.
+- Common solo para tipos estables con consumidores reales; nada de Utils/Helper genéricos.
+- Conservar contratos públicos, validar en servidor, no exponer secretos ni campos internos.
+- Verificar con pruebas según riesgo y revisar el diff antes de entregar.
+
 ## Notas importantes
 - No subir secretos reales: JwtSettings:SecretKey va en User Secrets o variables de entorno.
 - El código aún no se ha compilado tras el paso a .NET 10; verificar con `dotnet build` en la PC de Jose.
