@@ -54,6 +54,7 @@ namespace JaviDesk.Infrastructure.Persistence
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
             // Filtro global para borrado logico
             foreach (var entityType in modelBuilder.Model.GetEntityTypes())
