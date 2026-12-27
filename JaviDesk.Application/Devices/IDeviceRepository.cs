@@ -1,0 +1,11 @@
+using JaviDesk.Domain.Entities;
+
+namespace JaviDesk.Application.Devices
+{
+    public interface IDeviceRepository
+    {
+        Task<int> CountByOwnerAsync(Guid ownerUserId, CancellationToken ct = default);
+        Task AddAsync(Device device, CancellationToken ct = default);
+        Task<IReadOnlyList<Device>> ListByOwnerAsync(Guid ownerUserId, CancellationToken ct = default);
+    }
+}

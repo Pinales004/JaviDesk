@@ -1,6 +1,7 @@
 using System.Text;
 using JaviDesk.API.Filters;
 using JaviDesk.Application.Auth;
+using JaviDesk.Application.Devices;
 using JaviDesk.Application.Mapping;
 using JaviDesk.Application.Services;
 using JaviDesk.Application.Settings;
@@ -71,6 +72,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<DeviceService>();
 builder.Services.AddHttpContextAccessor();
 
 

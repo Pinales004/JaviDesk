@@ -1,4 +1,5 @@
 using JaviDesk.Application.Auth;
+using JaviDesk.Application.Devices;
 using JaviDesk.Application.Interfaces;
 using JaviDesk.Infrastructure.Persistence;
 using JaviDesk.Infrastructure.Repositories;
@@ -17,6 +18,7 @@ namespace JaviDesk.Infrastructure.Extensions
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IDeviceRepository, DeviceRepository>();
             services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
             return services;
         }
