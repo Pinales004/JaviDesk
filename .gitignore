@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+.env.lan
+.env.publico
+javidesk-lan-root.crt
+deploy/.publico/

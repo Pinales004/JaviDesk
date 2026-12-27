@@ -1,0 +1,29 @@
+http://:8082 {
+    bind 127.0.0.1
+
+    @login path /acceso-prueba
+    @admitido header_regexp Cookie "(^|; *)javidesk_prueba=__COOKIE__(;|$)"
+    @privado path /api/* /hubs/* /compartir/*
+
+    route {
+        header Cache-Control "no-store"
+        handle @login {
+            route {
+                basic_auth argon2id {
+                    invitado __HASH__
+                }
+                header Set-Cookie "javidesk_prueba=__COOKIE__; Path=/; Max-Age=7200; HttpOnly; Secure; SameSite=Lax"
+                redir * / 303
+            }
+        }
+        handle @admitido {
+            import javidesk_routes
+        }
+        handle @privado {
+            respond "Acceso de prueba requerido." 401
+        }
+        handle {
+            redir * /acceso-prueba 303
+        }
+    }
+}

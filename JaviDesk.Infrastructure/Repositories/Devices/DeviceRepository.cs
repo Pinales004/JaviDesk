@@ -11,6 +11,9 @@ namespace JaviDesk.Infrastructure.Repositories.Devices
     {
         private readonly ApplicationDbContext _context;
         public DeviceRepository(ApplicationDbContext context) => _context = context;
+        public Task<Device?> FindInstallationAsync(Guid owner, string hash, CancellationToken ct) =>
+            _context.Devices.SingleOrDefaultAsync(d => d.OwnerUserId == owner && d.InstallationHash == hash, ct);
+        public Task SaveAsync(CancellationToken ct) => _context.SaveChangesAsync(ct);
 
         public Task<int> CountByOwnerAsync(Guid ownerUserId, CancellationToken ct = default) =>
             _context.Devices.CountAsync(d => d.OwnerUserId == ownerUserId, ct);

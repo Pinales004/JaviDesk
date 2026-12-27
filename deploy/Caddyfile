@@ -1,0 +1,29 @@
+{
+    auto_https disable_redirects
+    default_sni {$JAVIDESK_LAN_IP}
+    skip_install_trust
+}
+
+(javidesk_routes) {
+    @backend path /api/* /hubs/* /compartir/*
+    handle @backend {
+        reverse_proxy api:8080
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
+
+https://{$JAVIDESK_LAN_IP}:8443 {
+    tls internal
+    import javidesk_routes
+}
+
+http://:8081 {
+    bind 127.0.0.1
+    import javidesk_routes
+}
+
+import /etc/caddy/publico/*.caddy

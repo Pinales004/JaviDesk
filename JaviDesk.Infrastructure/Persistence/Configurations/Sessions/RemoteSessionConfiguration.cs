@@ -10,7 +10,8 @@ namespace JaviDesk.Infrastructure.Persistence.Configurations.Sessions
         {
             builder.ToTable("RemoteSessions");
             builder.HasKey(s => s.Id);
-            builder.Property(s => s.Status).HasConversion<int>();
+            builder.Property(s => s.Status).HasConversion<int>().IsConcurrencyToken();
+            builder.HasIndex(s => s.RequesterSessionId);
             builder.Property(s => s.UsuarioCreacion).HasMaxLength(256);
             builder.Property(s => s.UsuarioModificacion).HasMaxLength(256);
             builder.HasOne(s => s.Device)

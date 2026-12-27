@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://localhost:7001 wss://localhost:7001; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<title>JaviDesk · Agente</title>
+<link rel="stylesheet" href="agent.css">
+<script defer src="signalr.min.js"></script>
+<script defer src="agent.js"></script>
+</head>
+<body>
+<header><strong>JaviDesk</strong></header>
+<h1>Compartir pantalla</h1>
+<p>Solo visualización. Sin audio, teclado, ratón ni transferencia de archivos.</p>
+<p role="status" id="status">Inicia sesión para vincular este equipo.</p>
+<form id="login">
+<label>Correo electrónico<input type="email" id="email" autocomplete="username" required></label>
+<label>Contraseña<input type="password" id="password" autocomplete="current-password" required></label>
+<label>Nombre de este equipo<input id="name" value="Mi PC" maxlength="120" required></label>
+<button id="start">Vincular equipo</button>
+</form>
+<section id="host" hidden>
+<div id="pair">
+<h2>Código temporal</h2>
+<output id="code"></output>
+<p>Comparte este código solo con la persona que esperas. Caduca en 10 minutos.</p>
+<button id="rotate" class="ghost">Generar otro código</button>
+</div>
+<div id="request" hidden>
+<h2>Nueva solicitud</h2>
+<p id="details"></p>
+<p>Confirma la referencia con la otra persona. Comparte solo una ventana sin información privada.</p>
+<button id="approve">Aprobar y elegir ventana</button>
+<button id="reject" class="ghost">Rechazar</button>
+</div>
+<button id="stop" hidden>Dejar de compartir</button>
+<button id="logout" class="ghost">Desconectar equipo y salir</button>
+</section>
+</body>
+</html>

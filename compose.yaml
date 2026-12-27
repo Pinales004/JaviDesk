@@ -1,0 +1,53 @@
+name: javidesk-lan
+services:
+  web:
+    build:
+      context: ../JaviDesk-Web
+      dockerfile: ../JaviDesk/deploy/Web.Dockerfile
+    environment:
+      JAVIDESK_LAN_IP: ${JAVIDESK_LAN_IP:?Define JAVIDESK_LAN_IP}
+    ports:
+      - "${JAVIDESK_LAN_IP}:8443:8443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+    depends_on:
+      - api
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Api.Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      LocalPublication__Enabled: "true"
+      WebRtc__StunUrls: "${JAVIDESK_STUN_URLS:-stun:stun.l.google.com:19302}"
+      WebRtc__TurnUrls: "${JAVIDESK_TURN_URLS:-}"
+      WebRtc__TurnSecret: "${JAVIDESK_TURN_SECRET:-}"
+      JwtSettings__SecretKey: ${JAVIDESK_JWT_KEY:?Define JAVIDESK_JWT_KEY}
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=JaviDesk;User Id=sa;Password=${JAVIDESK_SQL_PASSWORD:?Define JAVIDESK_SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+      HOME: /home/app
+    volumes:
+      - api_keys:/home/app/.aspnet/DataProtection-Keys
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04
+    mem_limit: 3g
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+      MSSQL_SA_PASSWORD: ${JAVIDESK_SQL_PASSWORD:?Define JAVIDESK_SQL_PASSWORD}
+    volumes:
+      - sql:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+volumes:
+  sql:
+  api_keys:
+  tls:

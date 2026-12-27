@@ -12,6 +12,10 @@ namespace JaviDesk.Domain.Devices
         public string PairingCodeHash { get; set; } = string.Empty;
         public DevicePermission Permission { get; set; } = DevicePermission.Control;
         public bool IsOnline { get; set; }
+        public string? InstallationHash { get; set; }
+        public Guid? HostSessionId { get; set; }
+        public DateTime? PairingExpiresUtc { get; set; }
+        public bool Available(DateTime now) => IsOnline && LastSeenAt >= now.AddSeconds(-30);
         public DateTime? LastSeenAt { get; set; }
         public string? OperatingSystem { get; set; }
     }
