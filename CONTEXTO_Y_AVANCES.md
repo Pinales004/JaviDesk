@@ -80,3 +80,4 @@ Proyecto de portafolio público de Jose Javier Pinales Alvarado (GitHub: Pinales
 - 2026-12-27: auth real por capas (AuthService, IUserRepository, Pbkdf2PasswordHasher, endpoints register/login/guest).
 - 2026-12-27: servidor por ahora localhost; migración pendiente a petición de Jose, seguir avanzando en API.
 - 2026-12-27: configuraciones EF por módulo (User, Device, RemoteSession) con ApplyConfigurationsFromAssembly; ejemplo eliminado.
+- 2026-12-27: módulo Sessions (crear con código/dispositivo propio, aprobar/rechazar/cerrar) + hub SignalR /hubs/remote-session con JWT por query string.

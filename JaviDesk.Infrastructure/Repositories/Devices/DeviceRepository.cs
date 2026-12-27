@@ -26,5 +26,11 @@ namespace JaviDesk.Infrastructure.Repositories.Devices
                 .Where(d => d.OwnerUserId == ownerUserId)
                 .OrderBy(d => d.Name)
                 .ToListAsync(ct);
+
+        public Task<Device?> GetByIdAsync(Guid id, CancellationToken ct = default) =>
+            _context.Devices.FirstOrDefaultAsync(d => d.Id == id, ct);
+
+        public Task<Device?> GetByPairingCodeHashAsync(string pairingCodeHash, CancellationToken ct = default) =>
+            _context.Devices.FirstOrDefaultAsync(d => d.PairingCodeHash == pairingCodeHash, ct);
     }
 }

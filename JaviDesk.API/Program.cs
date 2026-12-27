@@ -2,6 +2,8 @@ using System.Text;
 using JaviDesk.API.Filters;
 using JaviDesk.Application.Auth;
 using JaviDesk.Application.Devices;
+using JaviDesk.Application.Sessions;
+using JaviDesk.API.Hubs.Sessions;
 using JaviDesk.Application.Mapping;
 using JaviDesk.Application.Services;
 using JaviDesk.Application.Settings;
@@ -41,6 +43,19 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(secretKey),
         ClockSkew = TimeSpan.Zero
     };
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var accessToken = context.Request.Query["access_token"];
+            if (!string.IsNullOrEmpty(accessToken) &&
+                context.HttpContext.Request.Path.StartsWithSegments("/hubs"))
+            {
+                context.Token = accessToken;
+            }
+            return Task.CompletedTask;
+        }
+    };
 });
 
 
@@ -73,6 +88,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<DeviceService>();
+builder.Services.AddScoped<SessionService>();
+builder.Services.AddSignalR();
 builder.Services.AddHttpContextAccessor();
 
 
@@ -93,5 +110,6 @@ app.UseCors("AllowAll");
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<RemoteSessionHub>("/hubs/remote-session");
 
 app.Run();
