@@ -366,3 +366,10 @@ FodyWeavers.xsd
 .env.publico
 javidesk-lan-root.crt
 deploy/.publico/
+
+# Documentación interna de seguimiento/IA (solo local)
+CONTEXTO_Y_AVANCES.md
+docs/PROMPT-ARQUITECTURA.md
+docs/SKILL.md
+docs/SKILL-FRONTEND.md
+docs/Plan-de-trabajo.md
