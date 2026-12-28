@@ -148,7 +148,7 @@ if (localPublication)
 }
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
+if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
