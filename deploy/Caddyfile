@@ -5,7 +5,7 @@
 }
 
 (javidesk_routes) {
-    @backend path /api/* /hubs/* /compartir/*
+    @backend path /api/* /hubs/* /compartir/* /swagger /swagger/*
     handle @backend {
         reverse_proxy api:8080
     }

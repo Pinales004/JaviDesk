@@ -3,7 +3,7 @@ http://:8082 {
 
     @login path /acceso-prueba
     @admitido header_regexp Cookie "(^|; *)javidesk_prueba=__COOKIE__(;|$)"
-    @privado path /api/* /hubs/* /compartir/*
+    @privado path /api/* /hubs/* /compartir/* /swagger /swagger/*
 
     route {
         header Cache-Control "no-store"

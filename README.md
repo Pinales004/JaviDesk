@@ -42,7 +42,11 @@ dotnet run --project JaviDesk.API
 dotnet test JaviDesk.sln
 ```
 
-La API escucha en `https://localhost:7001`. La clave JWT va en User Secrets o variables de entorno, nunca en el repositorio.
+El perfil `https` sirve [Swagger UI](https://localhost:7049/swagger/) al ejecutar `dotnet run --project JaviDesk.API --launch-profile https`. La clave JWT va en User Secrets o variables de entorno, nunca en el repositorio.
+
+La [publicación con Docker](docs/Publicacion-LAN.md) incluye Swagger UI en `/swagger/` y el documento OpenAPI en `/swagger/v1/swagger.json`, bajo el mismo dominio de JaviDesk. Para probar operaciones autenticadas, inicia sesión y pega el `accessToken` en **Authorize**.
+
+En otros despliegues de producción, activa Swagger con la variable de entorno `Swagger__Enabled=true`.
 
 ## Pendientes
 

@@ -21,6 +21,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_HTTP_PORTS: "8080"
       LocalPublication__Enabled: "true"
+      Swagger__Enabled: "true"
       WebRtc__StunUrls: "${JAVIDESK_STUN_URLS:-stun:stun.l.google.com:19302}"
       WebRtc__TurnUrls: "${JAVIDESK_TURN_URLS:-}"
       WebRtc__TurnSecret: "${JAVIDESK_TURN_SECRET:-}"
